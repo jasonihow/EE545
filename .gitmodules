@@ -1,0 +1,12 @@
+[submodule "agent"]
+	path = agent
+	url = https://github.com/jasonihow/agent.git
+[submodule "control"]
+	path = control
+	url = https://github.com/jasonihow/control.git
+[submodule "localization"]
+	path = localization
+	url = https://github.com/jasonihow/localization.git
+[submodule "planning"]
+	path = planning
+	url = https://github.com/jasonihow/planning.git
