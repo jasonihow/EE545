@@ -1,33 +1,94 @@
-# mushr545
+# EE545 MuSHR Workspace
 
-## Usage
+This repository is a ROS 1 catkin workspace for the EE545 MuSHR coursework. It
+contains shared support code, assignment packages, and a final autonomous
+driving project.
 
-This repository is meant to live in your ROS workspace's `src` directory. It expects to be overlaid on another workspace containing MuSHR dependency packages.
+## Packages
 
-## Running Tests
+| Package | Contents |
+|---|---|
+| [`ee545`](ee545/README.md) | Shared ROS utilities, maps, simulator launch files, and shell helpers |
+| `introduction` | Introductory ROS/MuSHR exercises, launch files, and tests |
+| `localization` | Assignment 2: localization |
+| `control` | Assignment 3: control |
+| `planning` | Assignment 4: planning |
+| [`agent`](agent/README.md) | Final project: a mission-running agent that plans routes and controls the car |
 
-Each package contains a `test` directory with unit and integration tests built with the [rosunit](https://wiki.ros.org/rosunit) framework. To run all of these tests:
+The assignment repositories `agent`, `control`, `localization`, and `planning`
+are Git submodules. They are private repositories, so your GitHub account must
+have access to clone them.
 
-    catkin test
+## Clone and build
 
-If you just want to run tests for a particular package, add the package name onto the command as in this example:
+Place the repository in a catkin workspace's `src` directory and fetch its
+submodules:
 
-    catkin test introduction
+```bash
+mkdir -p ~/mushr_ws/src
+cd ~/mushr_ws/src
+git clone --recurse-submodules https://github.com/jasonihow/EE545.git
+```
+
+The workspace depends on MuSHR packages supplied by a separate dependency
+workspace. Source that workspace along with ROS before building. The lab setup
+uses ROS Noetic:
+
+```bash
+source /opt/ros/noetic/setup.bash
+# Source your existing MuSHR dependency workspace here.
+cd ~/mushr_ws
+catkin build
+source devel/setup.bash
+```
+
+For example, to start the default simulator and map after building:
+
+```bash
+roslaunch ee545 teleop.launch
+```
+
+See the [`ee545` README](ee545/README.md) for shared utilities, map selection,
+and launch arguments. The [agent README](agent/README.md) describes the final
+project's mission tools and workflows.
+
+## Running tests
+
+Coursework packages with tests provide ROS unit or integration tests. Run all
+configured tests from the catkin workspace:
+
+```bash
+catkin test
+```
+
+To test one package, specify its name:
+
+```bash
+catkin test introduction
+```
 
 <details>
 <summary>Advanced Test Usage</summary>
 
-`catkin test` provides a summary view of all test results. You may need to see more detailed logs if you are, for instance, diagnosing why test isn't being run. To run tests for a package and see more log output:
+`catkin test` provides a summary of all test results. For detailed output from
+one package, run:
 
-    roscd introduction; catkin run_tests --no-deps --this
+```bash
+roscd introduction
+catkin run_tests --no-deps --this
+```
 
-It is possible to run tests by individual file. The command differs by the types of tests; for tests that use ROS (they start a node, usually to publish or subscribe to topics from the code under test), use `rostest` to run the launch file for the test:
+For ROS-based tests that start nodes, use `rostest` with the test launch file:
 
-    rostest introduction pose_listener.test --text
+```bash
+rostest introduction pose_listener.test --text
+```
 
-For plain Python unit tests, simply run the file:
+For a plain Python unit test, run the file directly:
 
-    python3 $(rospack find introduction)/test/norms.py
+```bash
+python3 $(rospack find introduction)/test/norms.py
+```
 
 </details>
 
