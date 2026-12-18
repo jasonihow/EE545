@@ -13,5 +13,8 @@ def compute_fibonacci(n):
     3
     """
     # BEGIN QUESTION 1.1
-    "*** REPLACE THIS LINE ***"
+    a,b = 0,1  
+    for _ in range(n):
+       a, b=b, a+b
+    return a
     # END QUESTION 1.1

@@ -24,6 +24,8 @@ class PathPublisher:
         # the initial pose [x, y, theta]. All subsequent elements are Ackermann
         # commands [speed, steering_angle].
         plan_file = rospy.get_param("~plan_file")
+        # plan_file = "/home/ee545au26/mushr_ws/src/mushr545/introduction/plans/tight_figure_8.txt"
+
         with open(plan_file) as f:
             plan = [list(map(float, line.split(","))) for line in f]
         self.init_pose = plan[0]

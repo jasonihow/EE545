@@ -5,6 +5,8 @@ def extract_fibonacci_rows(data):
     """Extract the rows of a numpy array that correspond to the Fibonacci numbers,
     using integer array indexing.
 
+    0 1 1 2 3 5 8 13 21 34
+
     >>> data = np.array([[ 4,  7,  8],
     ...                  [14, 17, 18],
     ...                  [24, 27, 28],
@@ -17,7 +19,18 @@ def extract_fibonacci_rows(data):
            [34, 37, 38]])
     """
     # BEGIN QUESTION 3.1
-    "*** REPLACE THIS LINE ***"
+    if data.shape[0] < 2:
+        return data[:]
+    
+    f = [0, 1]
+    while True:
+       last = f[-1] + f[-2]
+       if last < data.shape[0]:
+           f.append(last)
+       else: break
+
+    return data[f]
+
     # END QUESTION 3.1
 
 
@@ -44,5 +57,8 @@ def increment_rows_with_odd_first_element(data):
            [16, 17, 18]])
     """
     # BEGIN QUESTION 3.2
-    "*** REPLACE THIS LINE ***"
+    mask = data[:, 0] % 2 == 1
+    data[mask] += 1
+
+
     # END QUESTION 3.2
